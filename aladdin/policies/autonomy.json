@@ -1,0 +1,18 @@
+{
+  "correctionAttemptsPerFailure": 3,
+  "replanAttempts": 2,
+  "levels": {
+    "low": { "proceed": true, "testsRequired": true, "approvalRequired": false },
+    "medium": { "proceed": true, "testsRequired": true, "approvalRequired": false },
+    "high": { "proceed": false, "testsRequired": true, "approvalRequired": true }
+  },
+  "highRiskOperations": [
+    "production deploy",
+    "destructive database operation",
+    "secret rotation",
+    "financial operation",
+    "external account change",
+    "force push",
+    "irreversible data change"
+  ]
+}

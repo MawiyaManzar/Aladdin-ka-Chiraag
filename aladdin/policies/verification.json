@@ -1,0 +1,47 @@
+{
+  "timeoutSeconds": 600,
+  "profiles": {
+    "default": ["frontend-test"],
+    "typecheck": ["frontend-typecheck"],
+    "security": ["frontend-security"],
+    "ui": ["frontend-e2e"],
+    "discovered": ["$discovered"]
+  },
+  "commands": [
+    {
+      "id": "frontend-test",
+      "kind": "test",
+      "cwd": "frontend",
+      "argv": ["npm", "test"],
+      "required": true
+    },
+    {
+      "id": "frontend-typecheck",
+      "kind": "typecheck",
+      "cwd": "frontend",
+      "argv": ["npm", "run", "typecheck"],
+      "required": true
+    },
+    {
+      "id": "frontend-security",
+      "kind": "test",
+      "cwd": "frontend",
+      "argv": [
+        "npm",
+        "test",
+        "--",
+        "tests/security-phase1-auth.test.mjs",
+        "tests/security-phase2-api.test.mjs",
+        "tests/security-phase4-donation-integrity.test.mjs"
+      ],
+      "required": true
+    },
+    {
+      "id": "frontend-e2e",
+      "kind": "e2e",
+      "cwd": "frontend",
+      "argv": ["npm", "run", "test:e2e"],
+      "required": false
+    }
+  ]
+}

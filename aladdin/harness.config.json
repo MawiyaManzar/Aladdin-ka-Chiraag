@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "repoRoot": "..",
+  "stateDir": ".aladdin",
+  "templatesDir": "templates",
+  "discoveryRoots": ["frontend"],
+  "policies": {
+    "autonomy": "policies/autonomy.json",
+    "protectedPaths": "policies/protected-paths.json",
+    "verification": "policies/verification.json"
+  }
+}

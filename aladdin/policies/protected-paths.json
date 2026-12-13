@@ -1,0 +1,23 @@
+{
+  "deny": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/*.pem",
+    ".data/**",
+    "frontend/.data/**"
+  ],
+  "secrets": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/*.pem"
+  ],
+  "escalate": [
+    "frontend/supabase/migrations/**",
+    "frontend/src/lib/auth/**",
+    "frontend/src/proxy.ts"
+  ]
+}
